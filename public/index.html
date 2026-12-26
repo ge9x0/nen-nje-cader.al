@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="sq"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nën një çadër</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1530);--ink:light-dark(#131a35,#eef1ff);--soft:light-dark(#ffe3da,#2b2444);--blue:light-dark(#1d3fae,#1b3796);--line:light-dark(#131a3540,#eef1ff45);--link:light-dark(#1d3fae,#a9bdff);--red:#e5402a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Baloo\ 2,Figtree,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:21px}
+p{margin:0 0 1em;max-width:66ch}a{color:var(--link)}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+button,input,select,textarea{font:inherit;color:inherit}button{min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+
+<style>
+.hero{background:var(--blue);color:#fff;padding-bottom:0}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero .t{padding-bottom:clamp(32px,5vw,64px)}.hero svg{display:block;width:100%}
+.hero a.go{display:inline-block;background:#fff;color:#1d3fae;font-weight:700;padding:12px 20px;border-radius:10px;text-decoration:none}
+#hide{position:fixed;right:14px;bottom:14px;z-index:5;background:#131a35;color:#fff;border:2px solid #fff;border-radius:10px;padding:0 16px;font-weight:600}
+#cover{position:fixed;inset:0;z-index:9;background:#fff;color:#666;display:none;padding:24px}#cover button{border:0;background:none;color:#666}
+@media(max-width:640px){.hero .in{grid-template-columns:minmax(0,1fr);gap:0}.hero .t{padding-bottom:12px}.hero svg{max-width:360px;margin:auto}}
+</style>
+<header class="band hero"><div class="in"><div class="t">
+<h1>Nuk e ke fajin ti. Dhe nuk je vetëm.</h1>
+<p>Nëse të kanë sharë, kërcënuar ose të kanë publikuar një video private, këtu gjen çfarë të bësh tani, kë të telefonosh dhe si ta raportosh.</p>
+<a class="go" href="#hapat">Më trego hapat</a></div>
+<svg viewBox="0 0 520 430" role="img" aria-label="Dy veta nën një çadër të madhe, ndërsa sharjet bien përreth pa i prekur">
+<g fill="#152f86"><path d="M20 40h92a14 14 0 0 1 14 14v36a14 14 0 0 1-14 14H66l-18 20v-20H20A14 14 0 0 1 6 90V54a14 14 0 0 1 14-14z"/><path d="M398 14h96a14 14 0 0 1 14 14v34a14 14 0 0 1-14 14h-30l-16 20V76h-50a14 14 0 0 1-14-14V28a14 14 0 0 1 14-14z"/><path d="M220 6h76a12 12 0 0 1 12 12v24a12 12 0 0 1-12 12h-30l-12 14V54h-34a12 12 0 0 1-12-12V18a12 12 0 0 1 12-12z"/></g>
+<g fill="#fff" opacity=".75" font-family="Figtree,sans-serif" font-weight="700" font-size="26" text-anchor="middle"><text x="66" y="82">#@!%</text><text x="446" y="54">@%#!</text><text x="258" y="39" font-size="20">!#@</text></g>
+<path d="M0 392q130-22 260-14t260 2v50H0z" fill="#152f86"/>
+<path d="M50 232C66 128 154 74 260 74s194 54 210 158q-26-24-52 0-27-26-53 0-26-26-52 0-27-26-53 0-26-26-53 0-26-26-52 0-27-26-53 0-26-24-52 0z" fill="#e5402a"/>
+<path d="M260 74c106 0 194 54 210 158q-26-24-52 0-27-26-53 0C360 160 320 100 260 74z" fill="#b92e1c"/>
+<path d="M260 74c-62 26-96 86-102 158q26-26 52 0 24-26 50 0z" fill="#ff7a62"/>
+<path d="M260 60v300q0 22-20 22t-20-20" fill="none" stroke="#ffe3da" stroke-width="9" stroke-linecap="round"/>
+<path d="M124 400c0-66 16-98 54-98s56 32 56 98z" fill="#ffd9cc"/><path d="M178 302c38 0 56 32 56 98h-30c0-50-8-80-26-98z" fill="#eebba9"/>
+<circle cx="178" cy="272" r="29" fill="#c98463"/><path d="M147 278c-6-40 18-50 36-46 22 4 28 20 25 40-18 0-32-6-40-18-4 12-10 18-21 24z" fill="#2a1a22"/>
+<path d="M284 400c0-78 18-114 60-114s60 36 60 114z" fill="#ffc64a"/><path d="M344 286c42 0 60 36 60 114h-32c0-60-8-94-28-114z" fill="#dda22a"/>
+<circle cx="342" cy="254" r="31" fill="#e2a582"/><path d="M310 252c-2-32 20-42 38-38 20 2 28 18 25 38-10-10-20-14-34-14-14 0-22 4-29 14z" fill="#4a2a1c"/>
+<path d="M300 326q-36 4-44 14" stroke="#e2a582" stroke-width="16" stroke-linecap="round" fill="none"/>
+</svg></div></header>
+
+<style>
+.now{background:var(--soft);padding-block:28px}.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px}
+.nums a{display:block;font:700 34px/1.1 Baloo\ 2,sans-serif;color:inherit;text-decoration:none}.nums p{margin:0;font-size:15px;line-height:1.4}
+@media(max-width:760px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums a{font-size:29px}}
+</style>
+<section class="band now" aria-label="Numrat e ndihmës"><div class="in nums">
+<div><a href="tel:129">129 / 112</a><p>Policia. Nëse je në rrezik tani.</p></div>
+<div><a href="tel:127">127</a><p>Urgjenca mjekësore. Edhe nëse mendon të lëndosh veten.</p></div>
+<div><a href="tel:116111">116 111</a><p>ALO, për fëmijë, të rinj dhe këdo që telefonon për ta. Falas, 24 orë.</p></div>
+<div><a href="tel:116117">116 117</a><p>Linja e Këshillimit për Gra dhe Vajza.</p></div>
+</div></section>
+
+<style>
+.age,.pick{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.age button,.pick button{border:2px solid var(--line);background:none;border-radius:10px;padding:8px 16px;font-weight:600;text-align:left}
+.age [aria-pressed=true],.pick [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#steps{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 40px}
+#steps li{border-top:3px solid var(--ink);padding-top:12px}#steps p{margin:0}
+#warn{background:var(--red);color:#fff;font-weight:600;padding:14px 18px;border-radius:10px;margin-top:26px;max-width:none}@supports(color:light-dark(red,red)){#warn{background:#b92e1c}}
+</style>
+<section class="band" id="hapat"><div class="in">
+<h2>Çfarë ka ndodhur?</h2>
+<div class="age" role="group" aria-label="Mosha e personit në video ose të sulmuar"><button data-a="0">Personi është 18 vjeç e lart</button><button data-a="1">Personi është nën 18 vjeç</button></div>
+<div class="pick" role="group" aria-label="Situata"></div>
+<div aria-live="polite"><p id="warn"></p><ol id="steps"></ol></div>
+</div></section>
+
+<style>
+.write{background:var(--soft)}.w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 44px}
+label{display:block;font-weight:600;margin-bottom:14px}label input,label select,label textarea{display:block;width:100%;margin-top:5px;font-size:16px;font-weight:400;padding:11px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);min-height:46px}
+#out{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:10px;padding:20px;margin:0 0 14px;max-width:none}
+.act{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:0 20px;font-weight:700}.sub{background:none;border:2px solid var(--line);border-radius:10px;padding:0 16px;font-weight:600}
+@media(max-width:700px){.w{grid-template-columns:minmax(0,1fr)}}
+.ck{display:flex;gap:12px;font-weight:400}.ck input{width:24px;height:24px;min-height:0;flex:none;margin:0}#test{background:#b92e1c;color:#fff;padding:14px 18px;border-radius:10px;max-width:none}</style>
+<section class="band write"><div class="in">
+<p id="test" hidden><b>Sistemi është në provë. Raportet nuk shkojnë ende te institucionet. Për ndihmë tani telefono 129 ose 116 111.</b></p>
+<h2>Na e trego. Raportin e shkruajmë ne.</h2>
+<div id="aibox" hidden><p>Shkruaj si të vjen: çfarë ndodhi, ku, kush dhe kur. AI e kthen në raport dhe ti e kontrollon para se të dërgohet. <span id="where"></span></p>
+<label>Çfarë ndodhi?<textarea id="story" rows="5" maxlength="5000" placeholder="p.sh. Dje në Instagram, llogaria @… postoi një video timen pa leje…"></textarea></label>
+<div id="mic" hidden><p><button class="sub" id="rec" type="button">Fol me mikrofon</button></p><p id="micnote" style="font-size:15px"></p></div>
+<p><button class="act" id="ai">Plotëso raportin me AI</button></p><p id="aimsg" role="status"></p></div>
+<h3>Kontrollo raportin</h3><p>AI mund të gabojë. Ndrysho çdo gjë që nuk është e saktë.</p>
+<div class="w"><form id="f" autocomplete="off">
+<label>Për kë është teksti<select id="kind"><option value="pol">Policia (kallëzim)</option><option value="plat">Platforma (Instagram, TikTok, Telegram…)</option><option value="adm">Administratori i faqes ose i grupit</option><option value="per">Personi që e ka shpërndarë</option></select></label>
+<label>Platforma<input id="plat" placeholder="p.sh. Telegram"></label>
+<label>Llogaria ose grupi<input id="acc" placeholder="p.sh. @emri"></label>
+<label>Linku i postimit<input id="url" placeholder="https://"></label>
+<label>Kur e pe<input id="when" placeholder="p.sh. 26 dhjetor, ora 21:00"></label>
+<label>Çfarë ndodhi, me pak fjalë<textarea id="what" rows="3"></textarea></label>
+</form><div><p id="out"></p><button class="act" id="copy">Kopjo tekstin</button> <button class="sub" id="clear">Fshi gjithçka</button>
+<form id="s" style="margin-top:28px"><h3>Dërgoje raportin</h3>
+<label>Lloji i rastit<select id="cat"><option value="">Zgjidh</option><option value="intime">Foto ose video private</option><option value="shantazh">Kërcënim ose shantazh</option><option value="sharje">Sharje dhe bullizëm</option><option value="urrejtje">Gjuhë urrejtjeje</option><option value="profil">Profil i rremë ose foto e sajuar</option></select></label>
+<label>Mosha e personit të prekur<select id="minor"><option value="">Zgjidh</option><option value="1">Nën 18 vjeç</option><option value="0">18 vjeç e lart</option></select></label>
+<label>Ku jeton?<select id="ku"><option value="al">Shqipëri</option><option value="xk">Kosovë</option><option value="mk">Maqedoni e Veriut</option><option value="it">Itali</option><option value="tj">Vend tjetër</option></select></label>
+<fieldset id="to" style="border:0;padding:0;margin:0 0 14px"><legend style="font-weight:600;padding:0 0 8px">Ku ta dërgojmë?</legend>
+<label class="ck"><input type="checkbox" value="isigurt" checked> <span><b>iSIGURT.al</b>, për Shqipërinë dhe Kosovën</span></label>
+<label class="ck"><input type="checkbox" value="aksk" checked> <span><b>AKSK</b>, siguria kibernetike në Shqipëri</span></label>
+<label class="ck"><input type="checkbox" value="policia"> <span><b>Policia e Shqipërisë, Krimi Kibernetik</b>. Mund të nisë hetim, prandaj e vendos ti.</span></label>
+<label class="ck"><input type="checkbox" value="idp"> <span><b>Komisioneri për të Dhënat Personale</b>, kur të kanë publikuar të dhënat ose pamjen</span></label>
+<label class="ck" data-ku="xk" hidden><input type="checkbox" value="policia_ks"> <span><b>Policia e Kosovës</b>. Mund të nisë hetim, prandaj e vendos ti.</span></label>
+<label class="ck" data-ku="mk" hidden><input type="checkbox" value="policia_mk"> <span><b>Policia e Maqedonisë së Veriut, Krimi Kibernetik</b>. AI e përkthen në maqedonisht. Mund të nisë hetim, prandaj e vendos ti.</span></label>
+<label class="ck" id="tg" hidden><input type="checkbox" value="telegram"> <span><b>Telegram</b>, për kanale dhe grupe publike. AI e përkthen në anglisht.</span></label>
+<button type="button" class="sub" id="all">Zgjidhi të gjitha</button></fieldset>
+<label>Email-i yt<input id="email" type="email" autocomplete="off"></label>
+<div hidden><input id="website" tabindex="-1" autocomplete="off"></div>
+<label class="ck"><input type="checkbox" id="ok"> <span>E kontrollova raportin. Pranoj të dërgohet te <b id="dest">iSIGURT.al, AKSK</b> bashkë me email-in tim, që të më përgjigjen.</span></label>
+<button class="act">Dërgo raportin</button><p id="smsg" role="status" style="margin-top:14px;font-weight:600"></p>
+<p>Raporti mbahet vetëm derisa ta konfirmosh, më së shumti 2 orë, pastaj fshihet. Mos dërgo kurrë vetë pamjet private. Përkthimi shënohet si përkthim me AI dhe shkon bashkë me tekstin tënd shqip.</p></form>
+<div id="format" style="margin-top:30px"><h3>Platformat dhe vendet që duan formularin e tyre</h3><p>Këtu serveri nuk e dërgon dot vetë. Një klikim kopjon tekstin e përkthyer dhe hap formularin. Ti e ngjit dhe shtyp dërgo.</p><div id="trbox" hidden><p><button type="button" class="act" id="tr">Përkthe përshkrimin me AI</button></p><label id="len" hidden>Anglisht<textarea id="ten" rows="4"></textarea></label><label id="lit" hidden>Italisht<textarea id="tit" rows="4"></textarea></label><p id="trmsg" role="status"></p></div><div id="flist"></div><p id="fmsg" role="status" style="font-weight:600"></p></div></div></div>
+</div></section>
+
+<style>
+.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:30px 44px}.ch div{border-top:3px solid var(--ink);padding-top:12px}.ch p{margin-bottom:.5em}
+</style>
+<section class="band"><div class="in"><h2>Ku raportohet</h2><div class="ch">
+<div><h3>StopNCII.org, 18 vjeç e lart</h3><p>Krijon një “gjurmë dixhitale” të fotos a videos në pajisjen tënde. Fotoja nuk dërgohet askund. Platformat partnere e përdorin gjurmën për ta gjetur dhe hequr. Nuk e fshin nga i gjithë interneti.</p><a href="https://stopncii.org">stopncii.org</a></div>
+<div><h3>Take It Down, nën 18 vjeç</h3><p>I njëjti shërbim, falas, për pamje të bëra kur personi ishte nën 18 vjeç, edhe nëse sot është më i madh.</p><a href="https://takeitdown.ncmec.org">takeitdown.ncmec.org</a></div>
+<div><h3>iSIGURT.al</h3><p>Qendra Kombëtare për Internet të Sigurt. Për abuzimin me fëmijë online dhe gjuhën e urrejtjes, në Shqipëri dhe Kosovë. Ka edhe formular të veçantë për vajza e gra mbi 18 vjeç.</p><a href="https://isigurt.al/raporto/">isigurt.al/raporto</a></div>
+<div><h3>AKSK</h3><p>Autoriteti Kombëtar për Sigurinë Kibernetike. Raportim online, në raporto@aksk.gov.al ose 04 22 21039.</p><a href="https://aksk.gov.al/raporto/">aksk.gov.al/raporto</a></div>
+<div><h3>Policia e Shtetit</h3><p>Krimi Kibernetik: CC@asp.gov.al ose 069 415 5552. Mund të shkosh edhe në komisariatin më të afërt me provat. Kërko numrin e kallëzimit.</p><a href="https://asp.gov.al/denonco-krimin-kompjuterik/">asp.gov.al, denonco krimin kibernetik</a></div>
+<div><h3>Brenda aplikacionit</h3><p>Shtyp tri pikat te postimi, pastaj “Raporto”, dhe zgjidh lakuriqësi, foto intime pa leje ose ngacmim. Raporto postimin dhe llogarinë veç e veç.</p></div>
+</div></div></section>
+
+<style>.blk{background:var(--soft)}.blk ol{margin:0 0 14px;padding-left:1.3em}.blk li{margin-bottom:.5em}.blk .go2{display:inline-block;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;border-radius:10px;padding:11px 18px}</style>
+<section class="band blk" id="bllok"><div class="in"><h2>Blloko foton ose videon që të mos përhapet</h2><p>Këto dy shërbime falas krijojnë një kod të pamjes në pajisjen tënde. Platformat partnere marrin vetëm kodin dhe bllokojnë kopjet. Askush nuk e sheh foton, as ne. Prandaj këtë hap duhet ta bësh ti vetë.</p><div class="ch">
+<div><h3>StopNCII, nëse ishe 18 vjeç e lart</h3><ol><li>Hape faqen në pajisjen ku ke foton ose videon.</li><li>Nis një rast dhe përgjigju pyetjeve. Duhet të jesh ti në pamje.</li><li>Zgjidh pamjen. Ajo mbetet te ti, dërgohet vetëm kodi.</li><li>Ruaj numrin e rastit dhe PIN-in. Nëse i humb, nuk rikthehen.</li></ol><p>Ndër partnerët: Facebook, Instagram, TikTok, Snapchat, Reddit, X, Google. Email-i nuk është i detyrueshëm. Askush tjetër nuk mund ta bëjë në emrin tënd.</p><a class="go2" href="https://stopncii.org" target="_blank" rel="noopener noreferrer">Hap StopNCII</a></div>
+<div><h3>Take It Down, nëse ishe nën 18 vjeç</h3><ol><li>Hape në pajisjen ku u bë fotoja ose videoja. Vlen edhe nëse sot je më i madh.</li><li>Përgjigju pyetjeve. Nuk duhet emër, as adresë.</li><li>Zgjidh pamjen. Ajo mbetet te ti, dërgohet vetëm kodi.</li></ol><p>Mos e shkarko dhe mos ia kërko askujt pamjen për ta bërë këtë. Nëse nuk e ke atë pajisje, raporto te CyberTipline dhe te iSIGURT.al. Punon në çdo vend.</p><a class="go2" href="https://takeitdown.ncmec.org" target="_blank" rel="noopener noreferrer">Hap Take It Down</a><p style="margin-top:12px"><a href="https://report.cybertip.org" target="_blank" rel="noopener noreferrer">CyberTipline</a></p></div>
+</div></div></section>
+
+<section class="band"><div class="in"><h2>Jeton jashtë Shqipërisë?</h2><p>Policia e vendit ku jeton është hapi i parë. INTERPOL nuk pranon raportime drejtpërdrejt nga qytetarët: çështjen ia kalon policia. Në rrezik, telefono numrin lokal të urgjencës. Në Bashkimin Evropian është 112.</p><div class="ch">
+<div><h3>Kosovë</h3><p>Policia: info@kosovopolice.com ose aplikacioni “Lajmëro Policinë”. iSIGURT.al merr raportime edhe nga Kosova.</p><a href="https://aip.rks-gov.net">Agjencia për Informim dhe Privatësi</a></div>
+<div><h3>Maqedoni e Veriut</h3><p>Krimi kibernetik: cybercrime@moi.gov.mk.</p><a href="https://mvr.gov.mk">mvr.gov.mk</a></div>
+<div><h3>Itali</h3><p>Garante Privacy ka shërbim për pamjet intime të publikuara ose që rrezikojnë të publikohen. Për krimin, Polizia Postale.</p><p><a href="https://www.garanteprivacy.it/temi/revengeporn">garanteprivacy.it</a></p><a href="https://www.commissariatodips.it/">commissariatodips.it</a></div>
+<div><h3>Vende të tjera</h3><p>Europol mban listën e faqeve ku raportohet në vendet e BE-së. INHOPE të çon te linja e vendit tënd për abuzimin me fëmijë.</p><p><a href="https://www.europol.europa.eu/report-a-crime/report-cybercrime-online">Lista e Europol</a></p><a href="https://inhope.org">inhope.org</a></div>
+</div></div></section>
+
+<style>.clean{background:var(--blue);color:#fff}.clean .ch div{border-color:#fff}.clean ul{margin:0;padding-left:1.1em}.clean li{margin-bottom:.6em}#rules{white-space:pre-line;margin-bottom:14px}.clean .act{background:#fff;color:#1d3fae}</style>
+<section class="band clean"><div class="in"><h2>Ke faqe ose grup? Pastroje ti i pari.</h2><div class="ch">
+<div><h3>Këtë javë</h3><ul><li>Aktivizo filtrin e fjalëve te komentet dhe shto sharjet shqip, edhe pa “ë” e “ç” dhe me numra në vend të shkronjave.</li><li>Cakto dy moderatorë që i shohin komentet çdo ditë.</li><li>Fshije videon private menjëherë dhe përjashto atë që e postoi. Mos prit që ta kërkojë viktima.</li><li>Kritika lejohet. Sharja, kërcënimi dhe të dhënat private jo.</li></ul></div>
+<div><h3>Rregullat gati për t’u ngjitur</h3><p id="rules">Këtu mund të mos jesh dakord, por nuk mund të shash.
+Fshihen: sharjet, kërcënimet, tallja me pamjen, familjen ose origjinën.
+Përjashtohet menjëherë: kush poston ose kërkon foto e video private të dikujt.
+Nëse të kanë sulmuar këtu, na shkruaj. Do ta heqim.</p><button class="act" id="copyR">Kopjo rregullat</button></div>
+<div><h3>Kur ndihmon, mos e përkeqëso</h3><ul><li>Mos e shpërndaj videon as “për ta denoncuar”.</li><li>Mos publiko emrin e viktimës ose të autorit. Dërgoja policisë.</li><li>Mos organizo sulm ndaj autorit. Mund të gabosh person dhe dëmton çështjen.</li></ul></div>
+</div></div></section>
+
+<footer class="band"><div class="in"><p>Kjo është faqe informuese, jo shërbim zyrtar dhe jo këshillë ligjore. Numrat dhe linket u kontrolluan në burime online në dhjetor 2026. Mos dërgo këtu ose te vullnetarët foto a video private.</p></div></footer>
+<button id="hide">Fshihe faqen</button><div id="cover"><button id="back">Kthehu</button></div>
+
+<script>{
+const $=i=>document.getElementById(i);
+const save=["Ruaj provat","Bëj screenshot profilit, tekstit, datës dhe orës, dhe kopjo linkun. Mos e fshi bisedën."];
+const saveMinor=["Ruaj provat, por jo pamjet","Shëno linkun, emrin e llogarisë, datën dhe orën. Mos bëj screenshot dhe mos ruaj kopje të pamjeve intime të një fëmije."];
+const tell=["Fol me dikë sot","Një shok, një prind, një motër. Kërkoji të rrijë me ty ndërsa raporton. Turpi i takon atij që e publikoi."];
+const tellM=["Fol me një të rritur ose me ALO 116 111","Është falas dhe hapur 24 orë. Mund të telefonosh vetë, pa pritur prindin."];
+const S=[
+{n:"Më kanë publikuar një foto ose video private",w:["Mos ia dërgo videon askujt, as për ta treguar si provë. Linku mjafton.","Pamjet intime të një fëmije janë çështje për policinë. Mos i ruaj, mos i dërgo, mos i ripubliko."],
+ s:m=>[m?saveMinor:save,["Raportoje në platformë","Raporto postimin dhe llogarinë. Kërkoju edhe njerëzve të afërt ta raportojnë, pa e hapur e pa e shpërndarë."],m?["Përdor Take It Down","Nëse pamja është në pajisjen ku u bë, takeitdown.ncmec.org ndihmon ta bllokojë te platformat partnere. Mos e shkarko për këtë."]:["Përdor StopNCII","Krijo gjurmën e fotos te stopncii.org, që platformat partnere ta bllokojnë kur ngarkohet sërish."],["Bëj kallëzim në polici","Shko me linkun, llogarinë, datat dhe tekstin më poshtë."+(m?" Shko me një të rritur që i beson. Raportoje edhe te iSIGURT.al.":"")],m?tellM:tell]},
+{n:"Më kërcënojnë se do ta publikojnë",w:["Mos paguaj dhe mos dërgo pamje të tjera. Zakonisht kërkojnë përsëri.","Mos paguaj dhe mos dërgo asgjë tjetër. Trego sot një të rrituri ose telefono 116 111."],
+ s:m=>[["Ndërpre bisedën","Mos negocio dhe mos i kërcëno. Mos e fshi bisedën."],["Ruaj provat e kërcënimit","Mesazhet, emrin e llogarisë, numrin e telefonit dhe llogarinë ku kërkojnë para."+(m?" Mos bëj kopje të pamjeve intime.":"")],["Pastaj bllokoje","Bëje listën e miqve private dhe ndrysho fjalëkalimet."],["Shko në polici menjëherë","Kërcënimi mjafton. Nuk duhet të presësh që ta publikojë."],["Mbrohu para se të dalë",m?"Përdor takeitdown.ncmec.org që tani.":"Përdor stopncii.org që tani."],m?tellM:tell]},
+{n:"Më shajnë dhe më bullizojnë",w:["Mos u kthe me sharje. Përgjigjja u jep atë që duan dhe dobëson provat e tua.","Nuk je i detyruar ta durosh. ALO 116 111 të dëgjon falas, në çdo orë."],
+ s:m=>[save,["Raporto, pastaj blloko","Raporto komentin dhe llogarinë si ngacmim. Pastaj blloko ose kufizo personin."],["Mbyll derën për pak ditë","Lejo komente vetëm nga miqtë, filtro fjalët dhe lëri dikujt tjetër t’i lexojë mesazhet."],m?["Njofto shkollën","Nëse janë nxënës, prindi t’i shkruajë drejtorisë dhe psikologut të shkollës, me provat bashkëngjitur."]:["Kur shkohet në polici","Kur ka kërcënim, përndjekje të vazhdueshme ose publikim të adresës e numrit tënd."],m?tellM:tell]},
+{n:"Profil i rremë ose foto e sajuar me AI",w:["Mos i shkruaj profilit të rremë. Mund ta fshijë dhe të humbasësh provat.","Edhe një foto e sajuar intime e një fëmije duhet raportuar në polici. Mos e ruaj dhe mos e dërgo."],
+ s:m=>[m?saveMinor:save,["Raporto “Hiqet si dikush tjetër”","Zgjidh “Unë” ose “Dikush që njoh”. Platforma mund të kërkojë dokument: jepe vetëm brenda aplikacionit zyrtar."],["Njofto rrethin tënd","Një postim i shkurtër: “Ky profil nuk jam unë. Raportojeni, mos i përgjigjeni.”"],["Nëse fotoja është intime",m?"Përdor takeitdown.ncmec.org dhe raporto te iSIGURT.al.":"Raportoje si foto intime pa leje dhe provo stopncii.org."],["Bëj kallëzim","Sidomos nëse përdoret për para, kërcënim ose për të mashtruar të tjerët."]]},
+{n:"Po ndihmoj dikë tjetër",w:["Mos vepro pa e pyetur. Vendimet i takojnë atij që është sulmuar, përveç kur është në rrezik.","Nëse është fëmijë, mos premto ta mbash sekret. Duhet të dijë një i rritur i besuar."],
+ s:m=>[["Thuaji tri gjëra","“Të besoj. Nuk e ke fajin ti. Do ta zgjidhim bashkë.” Mos pyet pse e dërgoi."],["Merr përsipër punën e lodhshme","Raporto, mblidh linket dhe lexoji ti komentet, që të mos i lexojë ai ose ajo."],["Ndale shpërndarjen","Kur të vjen videoja, mos e hap dhe mos e përcill. Shkruaj në grup: “Fshijeni. Mos e dërgoni më.”"],["Pyete si është","Nëse flet për vdekje ose për të lënduar veten, mos e lër vetëm dhe telefono 127 ose 112."],["Shkoni bashkë",m?"Telefono 116 111 për këshillë dhe shkoni në polici me prindin ose një të rritur të besuar.":"Shoqëroje në polici ose te një psikolog."]]}];
+let a=0,k=0;
+const pick=document.querySelector('.pick');pick.innerHTML=S.map((x,i)=>`<button data-k="${i}">${x.n}</button>`).join('');
+const draw=()=>{document.querySelectorAll('[data-a]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===a));document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));
+$('warn').textContent=S[k].w[a];$('steps').innerHTML=S[k].s(a).map(([h,t])=>`<li><h3>${h}</h3><p>${t}</p></li>`).join('')};
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{a=+b.dataset.a;draw()});document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{k=+b.dataset.k;draw()});draw();
+const v=(i,d)=>$(i).value.trim()||d;
+const text=(kd=$('kind').value)=>{const p=v('plat','________'),c=v('acc','________'),u=v('url','________'),w=v('when','________'),q=v('what','________');
+const d=`Platforma: ${p}\nLlogaria ose grupi: ${c}\nLinku: ${u}\nData dhe ora: ${w}`;
+return{org:`Përshëndetje,\n\ndua të raportoj një rast abuzimi online dhe kërkoj ndihmë për heqjen e përmbajtjes.\n\n${q}\n\n${d}\n\nNuk kam bashkëngjitur pamje private. Ju lutem më tregoni hapat e mëtejshëm dhe si mund t’i dorëzoj provat në mënyrë të sigurt.\n\nEmri dhe kontakti: ________`,
+pol:`KALLËZIM\n\nUnë, ________ (emri, mbiemri, telefoni), kallëzoj sa vijon:\n\n${q}\n\n${d}\n\nKërkoj që të hetohet rasti, të identifikohet autori dhe të merren masa për heqjen e përmbajtjes. Provat që kam i dorëzoj bashkë me këtë kallëzim.\n\nData: ________\nNënshkrimi: ________`,
+plat:`Kjo përmbajtje më shkel privatësinë ose më ngacmon dhe është publikuar pa lejen time. Kërkoj heqjen e saj dhe të kopjeve të saj.\n\n${d}\n\nPërshkrimi: ${q}\n\nThis content was posted without my consent. Please remove it and any copies.`,
+adm:`Përshëndetje,\nnë faqen ose grupin tuaj është publikuar përmbajtje që dëmton një person dhe që nuk ka dhënë leje.\n\n${d}\n\nJu lutem hiqeni menjëherë, mos e ripublikoni dhe përjashtoni llogarinë që e postoi. Rasti po raportohet edhe te platforma.`,
+per:`Ke shpërndarë përmbajtje private pa leje.\n\nLinku: ${u}\n\nFshije tani kudo që e ke dërguar dhe mos e shpërndaj më. Po e raportoj rastin.`}[kd]};
+const up=()=>{$('out').textContent=text()};$('f').addEventListener('input',up);$('f').onsubmit=e=>e.preventDefault();up();
+const cp=async(b,t)=>{const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='U kopjua'}catch{b.textContent='Zgjidhe tekstin dhe kopjoje me dorë'}setTimeout(()=>b.textContent=o,2200)};
+$('copy').onclick=e=>cp(e.currentTarget,text());$('copyR').onclick=e=>cp(e.currentTarget,$('rules').textContent);
+$('clear').onclick=()=>{$('f').reset();$('s').reset();dst();$('story').value='';$('ten').value=$('tit').value='';$('len').hidden=$('lit').hidden=true;$('trmsg').textContent='';up()};
+const post=async(u,d)=>{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const j=await r.json();if(!r.ok)throw Error(j.error);return j};
+const err=e=>e instanceof TypeError||e instanceof SyntaxError?'Nuk ka lidhje me serverin. Provo përsëri.':e.message;
+let mins=120;fetch('/api/info').then(r=>r.json()).then(i=>{mins=i.min;$('test').hidden=i.live;$('aibox').hidden=!i.ai;$('trbox').hidden=!i.ai;$('mic').hidden=!i.stt||!navigator.mediaDevices||!self.MediaRecorder;$('micnote').textContent='Deri në 2 minuta. '+(i.sttLocal?'Zëri kthehet në tekst në serverin tonë dhe nuk ruhet.':'Zëri dërgohet te një shërbim i jashtëm AI për t’u kthyer në tekst. Mos thuaj emrin tënd.');$('where').textContent=i.local?'AI punon në serverin tonë dhe teksti nuk ruhet.':'Teksti përpunohet nga një shërbim i jashtëm AI. Mos shkruaj emrin tënd.'}).catch(()=>{});
+let mr=null,tick=0;
+const wav=async blob=>{const c=new AudioContext(),a=await c.decodeAudioData(await blob.arrayBuffer());c.close();
+const o=new OfflineAudioContext(1,Math.max(1,Math.min(Math.ceil(a.duration*16000),1920000)),16000),n=o.createBufferSource();n.buffer=a;n.connect(o.destination);n.start();const f=(await o.startRendering()).getChannelData(0);
+const v=new DataView(new ArrayBuffer(44+f.length*2)),w=(p,t)=>[...t].forEach((x,i)=>v.setUint8(p+i,x.charCodeAt(0)));
+w(0,'RIFF');v.setUint32(4,36+f.length*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,f.length*2,true);
+f.forEach((x,i)=>v.setInt16(44+i*2,Math.max(-1,Math.min(1,x))*32767,true));return v.buffer};
+$('rec').onclick=async()=>{const b=$('rec');if(mr){mr.stop();return}b.disabled=true;let st;
+try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch{$('aimsg').textContent='Mikrofoni nuk u lejua. Mund ta shkruash me dorë.';b.disabled=false;return}
+const parts=[],t0=Date.now();mr=new MediaRecorder(st);mr.ondataavailable=e=>parts.push(e.data);
+mr.onstop=async()=>{clearInterval(tick);st.getTracks().forEach(x=>x.stop());const type=mr.mimeType;mr=null;b.disabled=true;b.textContent='Fol me mikrofon';$('aimsg').textContent='Po e kthejmë zërin në tekst…';
+try{const r=await fetch('/api/zeri',{method:'POST',headers:{'Content-Type':'audio/wav'},body:await wav(new Blob(parts,{type}))}),j=await r.json();if(!r.ok)throw Error(j.error);
+$('story').value=($('story').value.trim()+' '+j.text).trim();$('aimsg').textContent='Lexoje tekstin dhe rregullo fjalët e gabuara, pastaj shtyp “Plotëso raportin me AI”.'}catch(e){$('aimsg').textContent=err(e)}b.disabled=false};
+mr.start();b.disabled=false;$('aimsg').textContent='Po të dëgjojmë. Fol me ritmin tënd.';const sh=()=>{const s=Math.floor((Date.now()-t0)/1000);b.textContent='Ndalo ('+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+')';if(s>=118&&mr?.state==='recording')mr.stop()};sh();tick=setInterval(sh,500)};
+const names={plat:'platforma',acc:'llogaria',url:'linku',when:'koha'};
+$('ai').onclick=async()=>{const b=$('ai');b.disabled=true;$('aimsg').textContent='Po e shkruajmë raportin. Mund të zgjasë deri në dy minuta.';
+try{const d=await post('/api/plotso',{text:$('story').value});for(const i of['plat','acc','url','when','what'])if(d[i])$(i).value=d[i];for(const x of['en','it']){$('t'+x).value='';$('l'+x).hidden=true}if(d.kind)$('cat').value=d.kind;up();dst();
+const m=Object.keys(names).filter(i=>!$(i).value).map(i=>names[i]);$('aimsg').textContent='Raporti është gati më poshtë. Kontrolloje.'+(m.length?' Mungon: '+m.join(', ')+'. Shtoje nëse e di.':'')}catch(e){$('aimsg').textContent=err(e)}b.disabled=false};
+const box=()=>[...document.querySelectorAll('#to input')],NM={isigurt:'iSIGURT.al',aksk:'AKSK',policia:'Policia e Shqipërisë',idp:'Komisioneri',policia_ks:'Policia e Kosovës',policia_mk:'Policia e Maqedonisë së Veriut',telegram:'Telegram'};
+const sel=()=>box().filter(x=>x.checked&&!x.closest('label').hidden).map(x=>x.value);
+const EN={intime:'an intimate image or video of me shared without my consent',shantazh:'threats and extortion',sharje:'harassment and bullying',urrejtje:'hate speech',profil:'impersonation or a fabricated image'};
+const en=()=>{const o=(l,i)=>$(i).value.trim()?`\n${l}: ${$(i).value.trim()}`:'';return `I am reporting ${EN[$('cat').value]||'content that violates your rules'}.${$('minor').value==='1'?' The person affected is under 18.':''}\n${o('Account','acc')}${o('Link','url')}${o('When','when')}\n\nThe content was posted without consent. Please remove it and any copies, and review the account.${$('ten').value.trim()?'\n\nWhat happened (AI translation from Albanian):\n'+$('ten').value.trim():''}`};
+const IT={intime:'una mia immagine o un mio video intimo diffuso senza consenso',shantazh:'minacce ed estorsione',sharje:'molestie e bullismo',urrejtje:'discorsi d’odio',profil:'furto di identità o un’immagine falsificata'};
+const ita=()=>{const o=(l,i)=>$(i).value.trim()?`\n${l}: ${$(i).value.trim()}`:'';return `Segnalo ${IT[$('cat').value]||'un abuso online'}.${$('minor').value==='1'?' La persona colpita ha meno di 18 anni.':''}\n${o('Piattaforma','plat')}${o('Account','acc')}${o('Link','url')}${o('Data','when')}${$('tit').value.trim()?'\n\nCosa è successo (traduzione AI dall’albanese):\n'+$('tit').value.trim():''}`};
+const F=[{n:'Instagram, Threads',t:/insta|threads/,i:1,u:'https://help.instagram.com/contact/1444860770142447'},{n:'Facebook, Messenger',t:/facebook|messenger|fb\./,i:1,u:'https://www.meta.com/help/policies/1437976901029950/'},{n:'TikTok',t:/tik ?tok/,u:'https://support.tiktok.com/en/safety-hc/report-a-problem'},{n:'Telegram, bot për pamje intime',t:/telegram|t\.me/,i:1,u:'https://t.me/TIDABot'},{n:'Itali, Garante Privacy',i:1,g:1,k:'it',u:'https://www.garanteprivacy.it/temi/revengeporn'},{n:'Itali, Polizia Postale',g:1,k:'it',u:'https://www.commissariatodips.it/'},{n:'Policia në vendin tënd, lista e Europol',g:1,k:'tj',u:'https://www.europol.europa.eu/report-a-crime/report-cybercrime-online'},{n:'INHOPE, për abuzim me fëmijë, në çdo vend',g:1,m:'1',u:'https://inhope.org'},{n:'Google, hiqe nga kërkimi',i:1,g:1,u:'https://support.google.com/websearch/contact/content_removal_form'},{n:'StopNCII, 18 vjeç e lart',i:1,g:1,m:'0',u:'https://stopncii.org'},{n:'Take It Down, nën 18 vjeç',i:1,g:1,m:'1',u:'https://takeitdown.ncmec.org'}];
+const dst=()=>{const p=($('plat').value+' '+$('url').value).toLowerCase(),c=$('cat').value,m=$('minor').value,k=c==='intime'||c==='shantazh'||c==='profil'||!c;
+document.querySelectorAll('[data-ku]').forEach(x=>x.hidden=x.dataset.ku!==$('ku').value);$('tg').hidden=!/telegram|t\.me\//.test(p);$('dest').textContent=sel().map(x=>NM[x]).join(', ')||'askush';
+$('flist').innerHTML=F.map((f,i)=>({f,i})).filter(({f})=>(!f.i||k)&&(!f.m||!m||f.m===m)&&(!f.k||f.k===$('ku').value)&&(f.g||!p.trim()||f.t.test(p))).map(({f,i})=>`<p style="margin:0 0 10px"><a class="sub" style="display:inline-block;padding:10px 16px;text-decoration:none" href="${f.u}" target="_blank" rel="noopener noreferrer" data-f="${i}">${f.n}</a></p>`).join('')};
+$('flist').addEventListener('click',e=>{const l=e.target.closest('a');if(!l)return;navigator.clipboard?.writeText(F[+l.dataset.f].k==='it'?ita():en()).then(()=>$('fmsg').textContent='Teksti u kopjua. Ngjite te formulari.').catch(()=>$('fmsg').textContent='Teksti nuk u kopjua. Zgjidh “Platforma” më lart dhe kopjoje.')});
+$('tr').onclick=async()=>{const b=$('tr'),L=$('ku').value==='it'?['en','it']:['en'];b.disabled=true;$('trmsg').textContent='Po përkthehet…';
+try{const d=await post('/api/perkthe',{text:$('what').value,langs:L});for(const x of['en','it']){$('l'+x).hidden=!d[x];$('t'+x).value=d[x]||''}$('trmsg').textContent='Gati. Lexoje nëse e njeh gjuhën, pastaj hap formularin.'}catch(e){$('trmsg').textContent=err(e)}b.disabled=false};
+$('what').addEventListener('input',()=>{for(const x of['en','it']){$('t'+x).value='';$('l'+x).hidden=true}});
+$('all').onclick=()=>{box().forEach(x=>x.checked=!x.closest('label').hidden);dst()};
+$('ku').addEventListener('change',()=>{const v=$('ku').value;box().forEach(x=>x.checked=x.value==='isigurt'?v==='al'||v==='xk':x.value==='aksk'&&v==='al')});$('s').addEventListener('change',dst);$('f').addEventListener('input',dst);dst();
+if(location.hash==='#bllok')$('bllok').scrollIntoView();
+$('s').onsubmit=async e=>{e.preventDefault();const b=e.submitter||$('s').querySelector('.act'),x=i=>$(i).value;if(!x('cat')||!x('minor')){$('smsg').textContent='Zgjidh llojin e rastit dhe moshën.';return}if(!sel().length){$('smsg').textContent='Zgjidh të paktën një vend ku të dërgohet.';return}
+b.disabled=true;$('smsg').textContent='Po dërgohet…';try{await post('/api/raporto',{plat:x('plat'),acc:x('acc'),url:x('url'),when:x('when'),what:x('what'),kind:x('cat'),minor:x('minor')==='1',email:x('email'),website:x('website'),to:sel(),ku:$('ku').value,consent:$('ok').checked});$('smsg').textContent='Edhe një hap: hape email-in tënd dhe konfirmoje brenda '+mins+' minutash. Pa konfirmim raporti nuk dërgohet.'}catch(e){$('smsg').textContent=err(e)}b.disabled=false};
+const cov=s=>{$('cover').style.display=s?'block':'none';document.body.style.overflow=s?'hidden':''};$('hide').onclick=()=>cov(1);$('back').onclick=()=>cov(0);addEventListener('keydown',e=>{if(e.key==='Escape')cov(1)});
+}</script></body></html>

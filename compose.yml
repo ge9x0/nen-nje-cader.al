@@ -1,0 +1,22 @@
+services:
+  app:
+    build: .
+    env_file: .env
+    environment: {BIND: 0.0.0.0}
+    restart: unless-stopped
+  caddy:
+    image: caddy:2-alpine
+    command: caddy reverse-proxy --from ${DOMAIN} --to app:8080
+    ports: ["80:80", "443:443"]
+    volumes: [caddy:/data]
+    restart: unless-stopped
+  ollama:
+    image: ollama/ollama
+    volumes: [ollama:/root/.ollama]
+    restart: unless-stopped
+  whisper:
+    image: ghcr.io/ggml-org/whisper.cpp:main
+    command: ["whisper-server -m /models/zeri.bin -l sq --host 0.0.0.0 --port 8080"]
+    volumes: ["./models:/models:ro,z"]
+    restart: unless-stopped
+volumes: {caddy: , ollama: }

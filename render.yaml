@@ -1,0 +1,25 @@
+# Render, plani falas. Vlerat me sync: false i shkruan ti në faqen e Render.
+services:
+  - type: web
+    name: nen-nje-cader
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/info
+    envVars:
+      - {key: BIND, value: 0.0.0.0}
+      - {key: BASE_URL, sync: false}
+      - {key: LIVE, value: "0"}
+      - {key: TEST_TO, sync: false}
+      - {key: MAIL_FROM, sync: false}
+      - {key: BREVO_KEY, sync: false}
+      - {key: CONFIRM_MIN, value: "10"}
+      - {key: IP_HEADER, value: CF-Connecting-IP}
+      - {key: AI_URL, value: https://api.groq.com/openai/v1/chat/completions}
+      - {key: AI_MODEL, value: openai/gpt-oss-120b}
+      - {key: AI_KEY, sync: false}
+      - {key: AI_LOCAL, value: "0"}
+      - {key: STT_URL, value: https://api.groq.com/openai/v1/audio/transcriptions}
+      - {key: STT_MODEL, value: whisper-large-v3}
+      - {key: STT_KEY, sync: false}
+      - {key: STT_LOCAL, value: "0"}

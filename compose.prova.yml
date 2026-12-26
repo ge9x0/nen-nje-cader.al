@@ -1,0 +1,16 @@
+# Provë në kompjuterin tënd: pa domen, pa API, pa llogari. Email-et mbeten te http://localhost:8025
+services:
+  app:
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      BASE_URL: http://localhost:8080
+      LIVE: "0"
+      TEST_TO: prove@example.com
+      MAIL_FROM: cadra@example.com
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      SMTP_SECURITY: none
+      SMTP_USER: ""
+  mailpit:
+    image: axllent/mailpit
+    ports: ["127.0.0.1:8025:8025"]
