@@ -11,6 +11,7 @@ h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(28px,4vw,38px)}h3{font-size
 p{margin:0 0 1em;max-width:66ch}a{color:var(--link)}
 .band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
 button,input,select,textarea{font:inherit;color:inherit}button{min-height:44px;cursor:pointer}
+[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -79,13 +80,13 @@ label{display:block;font-weight:600;margin-bottom:14px}label input,label select,
 @media(max-width:700px){.w{grid-template-columns:minmax(0,1fr)}}
 .ck{display:flex;gap:12px;font-weight:400}.ck input{width:24px;height:24px;min-height:0;flex:none;margin:0}#test{background:#b92e1c;color:#fff;padding:14px 18px;border-radius:10px;max-width:none}</style>
 <section class="band write"><div class="in">
-<p id="test" hidden><b>Sistemi është në provë. Raportet nuk shkojnë ende te institucionet. Për ndihmë tani telefono 129 ose 116 111.</b></p>
+<p id="test"><b>Sistemi është në provë. Raportet nuk shkojnë ende te institucionet. Për ndihmë tani telefono 129 ose 116 111.</b></p>
 <h2>Na e trego. Raportin e shkruajmë ne.</h2>
 <div id="aibox" hidden><p>Shkruaj si të vjen: çfarë ndodhi, ku, kush dhe kur. AI e kthen në raport dhe ti e kontrollon para se të dërgohet. <span id="where"></span></p>
 <label>Çfarë ndodhi?<textarea id="story" rows="5" maxlength="5000" placeholder="p.sh. Dje në Instagram, llogaria @… postoi një video timen pa leje…"></textarea></label>
 <div id="mic" hidden><p><button class="sub" id="rec" type="button">Fol me mikrofon</button></p><p id="micnote" style="font-size:15px"></p></div>
 <p><button class="act" id="ai">Plotëso raportin me AI</button></p><p id="aimsg" role="status"></p></div>
-<h3>Kontrollo raportin</h3><p>AI mund të gabojë. Ndrysho çdo gjë që nuk është e saktë.</p>
+<h3 id="chk">Plotëso raportin</h3><p id="chkp">Plotëso çfarë di. Fushat që nuk i di, lëri bosh.</p>
 <div class="w"><form id="f" autocomplete="off">
 <label>Për kë është teksti<select id="kind"><option value="pol">Policia (kallëzim)</option><option value="plat">Platforma (Instagram, TikTok, Telegram…)</option><option value="adm">Administratori i faqes ose i grupit</option><option value="per">Personi që e ka shpërndarë</option></select></label>
 <label>Platforma<input id="plat" placeholder="p.sh. Telegram"></label>
@@ -189,7 +190,7 @@ $('copy').onclick=e=>cp(e.currentTarget,text());$('copyR').onclick=e=>cp(e.curre
 $('clear').onclick=()=>{$('f').reset();$('s').reset();dst();$('story').value='';$('ten').value=$('tit').value='';$('len').hidden=$('lit').hidden=true;$('trmsg').textContent='';up()};
 const post=async(u,d)=>{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const j=await r.json();if(!r.ok)throw Error(j.error);return j};
 const err=e=>e instanceof TypeError||e instanceof SyntaxError?'Nuk ka lidhje me serverin. Provo përsëri.':e.message;
-let mins=120;fetch('/api/info').then(r=>r.json()).then(i=>{mins=i.min;$('test').hidden=i.live;$('aibox').hidden=!i.ai;$('trbox').hidden=!i.ai;$('mic').hidden=!i.stt||!navigator.mediaDevices||!self.MediaRecorder;$('micnote').textContent='Deri në 2 minuta. '+(i.sttLocal?'Zëri kthehet në tekst në serverin tonë dhe nuk ruhet.':'Zëri dërgohet te një shërbim i jashtëm AI për t’u kthyer në tekst. Mos thuaj emrin tënd.');$('where').textContent=i.local?'AI punon në serverin tonë dhe teksti nuk ruhet.':'Teksti përpunohet nga një shërbim i jashtëm AI. Mos shkruaj emrin tënd.'}).catch(()=>{});
+let mins=120;fetch('/api/info').then(r=>r.json()).then(i=>{mins=i.min;$('test').hidden=i.live;$('aibox').hidden=!i.ai;$('trbox').hidden=!i.ai;if(i.ai){$('chk').textContent='Kontrollo raportin';$('chkp').textContent='AI mund të gabojë. Ndrysho çdo gjë që nuk është e saktë.'}$('mic').hidden=!i.stt||!navigator.mediaDevices||!self.MediaRecorder;$('micnote').textContent='Deri në 2 minuta. '+(i.sttLocal?'Zëri kthehet në tekst në serverin tonë dhe nuk ruhet.':'Zëri dërgohet te një shërbim i jashtëm AI për t’u kthyer në tekst. Mos thuaj emrin tënd.');$('where').textContent=i.local?'AI punon në serverin tonë dhe teksti nuk ruhet.':'Teksti përpunohet nga një shërbim i jashtëm AI. Mos shkruaj emrin tënd.'}).catch(()=>{});
 let mr=null,tick=0;
 const wav=async blob=>{const c=new AudioContext(),a=await c.decodeAudioData(await blob.arrayBuffer());c.close();
 const o=new OfflineAudioContext(1,Math.max(1,Math.min(Math.ceil(a.duration*16000),1920000)),16000),n=o.createBufferSource();n.buffer=a;n.connect(o.destination);n.start();const f=(await o.startRendering()).getChannelData(0);
