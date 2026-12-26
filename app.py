@@ -10,6 +10,7 @@ from urllib.parse import parse_qs, urlsplit
 E = os.environ.get
 BASE = E("BASE_URL", "http://localhost:8080").rstrip("/")
 LIVE = E("LIVE", "0") == "1"
+MAIL_ON = bool(E("BREVO_KEY") or E("SMTP_HOST"))      # pa këto, raporti dërgohet nga email-i i vetë viktimës
 TEST_TO = E("TEST_TO", "")
 TO = {"isigurt": ("iSIGURT.al", E("TO_ISIGURT", "isigurt@crca.al")),
       "aksk": ("AKSK", E("TO_AKSK", "raporto@aksk.gov.al")),
@@ -257,7 +258,7 @@ class H(BaseHTTPRequestHandler):
         if u.path == "/":
             return self.out(200, PAGE)
         if u.path == "/api/info":
-            return self.out(200, {"ai": bool(AI_URL), "local": AI_LOCAL, "stt": bool(STT_URL), "sttLocal": STT_LOCAL, "live": LIVE, "min": CONFIRM_MIN})
+            return self.out(200, {"ai": bool(AI_URL), "local": AI_LOCAL, "stt": bool(STT_URL), "sttLocal": STT_LOCAL, "live": LIVE, "mail": MAIL_ON, "to": {k: v[1] for k, v in TO.items()}, "min": CONFIRM_MIN})
         if u.path == "/konfirmo":      # GET nuk dërgon: filtrat e email-it i hapin linket vetë
             t = html.escape(parse_qs(u.query).get("t", [""])[0], quote=True)
             return self.out(200, page("Ta dërgojmë raportin?", "<p>Raporti dërgohet vetëm pasi të shtypësh butonin.</p>"
@@ -344,6 +345,8 @@ class H(BaseHTTPRequestHandler):
         self.out(200, t) if t else self.out(502, {"error": "Përkthimi nuk u krye. Teksti në anglisht kopjohet pa përshkrimin."})
 
     def report(self, d):
+        if not MAIL_ON:
+            return self.out(503, {"error": "Dërgoje nga email-i yt."})
         r = {k: clean(d.get(k), n) for k, n in FIELDS.items()}
         r["email"], r["kind"], r["minor"] = clean(d.get("email"), 254), d.get("kind"), d.get("minor")
         if d.get("website"):           # kurth për bot-et
@@ -423,7 +426,7 @@ class H(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    if not LIVE and not TEST_TO:
+    if MAIL_ON and not LIVE and not TEST_TO:
         sys.exit("Vendos TEST_TO (email-i yt) ose LIVE=1.")
     if LIVE and not BASE.startswith("https://"):
         sys.exit("Me LIVE=1 duhet BASE_URL me https://")

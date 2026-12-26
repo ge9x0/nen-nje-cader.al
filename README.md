@@ -22,6 +22,10 @@ Duhet vetëm Docker:
 Hap http://localhost:8080. Email-et e provës shfaqen te http://localhost:8025 dhe nuk dalin askund.
 Ndalet me `./prova.sh ndalo`.
 
+## Pa asnjë çelës
+Pa BREVO_KEY dhe pa SMTP_HOST, raporti hapet gati në email-in e vetë viktimës dhe ajo e dërgon. Serveri nuk merr asgjë.
+Kështu funksionon faqja derisa të shtohen çelësat.
+
 ## Krejt falas, pa server dhe pa PC
 Tri llogari falas: Groq (AI dhe zëri), Brevo (email-et), Render (faqja).
 
