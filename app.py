@@ -20,7 +20,7 @@ TO = {"isigurt": ("iSIGURT.al", E("TO_ISIGURT", "isigurt@crca.al")),
       "telegram": ("Telegram", E("TO_TELEGRAM", "abuse@telegram.org"))}
 AI_URL, AI_MODEL, AI_KEY = E("AI_URL", ""), E("AI_MODEL", ""), E("AI_KEY", "")
 AI_LOCAL = E("AI_LOCAL", "1") == "1"
-STT_URL, STT_MODEL, STT_KEY = E("STT_URL", ""), E("STT_MODEL", ""), E("STT_KEY", "")
+STT_URL, STT_MODEL, STT_KEY = E("STT_URL", ""), E("STT_MODEL", ""), E("STT_KEY", "") or (AI_KEY if "groq.com" in E("STT_URL", "") and "groq.com" in AI_URL else "")
 STT_LOCAL = E("STT_LOCAL", "1") == "1"
 if not AI_LOCAL and not AI_KEY:      # pa çelës, faqja punon me dorë
     AI_URL = ""

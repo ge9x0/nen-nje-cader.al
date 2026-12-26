@@ -29,7 +29,7 @@ Tri llogari falas: Groq (AI dhe zëri), Brevo (email-et), Render (faqja).
 2. Brevo: verifiko adresën e dërguesit dhe krijo një çelës API (jo SMTP).
 3. Vendose këtë dosje në një depo private në GitHub. Skedari `.env` nuk duhet të jetë aty.
 4. Render: New, Blueprint, zgjidh depon. Plotëso BASE_URL (adresa https që të jep Render), TEST_TO, MAIL_FROM,
-   BREVO_KEY, AI_KEY dhe STT_KEY. Dy të fundit janë i njëjti çelës i Groq.
+   BREVO_KEY dhe AI_KEY. Çelësi i Groq vlen edhe për mikrofonin.
 
 Kufijtë: Render e fik faqen kur nuk përdoret, prandaj hapja e parë vonon dhe konfirmimi duhet bërë brenda 10 minutash.
 Brevo lejon 300 email-e në ditë; një raport te 5 vende harxhon 6. Një domen i yti ndihmon që email-et të mos bien në spam.

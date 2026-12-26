@@ -21,5 +21,4 @@ services:
       - {key: AI_LOCAL, value: "0"}
       - {key: STT_URL, value: https://api.groq.com/openai/v1/audio/transcriptions}
       - {key: STT_MODEL, value: whisper-large-v3}
-      - {key: STT_KEY, sync: false}
       - {key: STT_LOCAL, value: "0"}
