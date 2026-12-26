@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="sq"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nën një çadër</title>
+<meta name="description" content="Ndihmë falas për bullizmin online, shantazhin dhe videot private të publikuara pa leje. Çfarë të bësh, kë të telefonosh dhe si ta raportosh.">
+<meta property="og:title" content="Nën një çadër">
+<meta property="og:description" content="Nuk e ke fajin ti. Dhe nuk je vetëm. Ndihmë falas nga ShqipLabs.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e1530);--ink:light-dark(#131a35,#eef1ff);--soft:light-dark(#ffe3da,#2b2444);--blue:light-dark(#1d3fae,#1b3796);--line:light-dark(#131a3540,#eef1ff45);--link:light-dark(#1d3fae,#a9bdff);--red:#e5402a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -151,7 +154,19 @@ Nëse të kanë sulmuar këtu, na shkruaj. Do ta heqim.</p><button class="act" i
 <div><h3>Kur ndihmon, mos e përkeqëso</h3><ul><li>Mos e shpërndaj videon as “për ta denoncuar”.</li><li>Mos publiko emrin e viktimës ose të autorit. Dërgoja policisë.</li><li>Mos organizo sulm ndaj autorit. Mund të gabosh person dhe dëmton çështjen.</li></ul></div>
 </div></div></section>
 
-<footer class="band"><div class="in"><p>Kjo është faqe informuese, jo shërbim zyrtar dhe jo këshillë ligjore. Numrat dhe linket u kontrolluan në burime online në dhjetor 2026. Mos dërgo këtu ose te vullnetarët foto a video private.</p></div></footer>
+<section class="band" id="kush-jemi"><div class="in"><div class="ch">
+<div><h3>Kush jemi</h3><p>Këtë faqe e ka bërë ShqipLabs, një komunitet shqiptar online për teknologjinë. Është falas dhe kodi është i hapur. Nuk jemi polici, institucion shtetëror ose shërbim urgjence.</p><p>Për një gabim në faqe ose për të ndihmuar, na shkruaj në Instagram: <a href="https://www.instagram.com/shqiptech.al/" target="_blank" rel="noopener noreferrer">@shqiptech.al</a>. Mos na dërgo foto, video ose hollësi të rastit tënd. Për këto drejtohu te institucionet më lart.</p><a href="https://github.com/ge9x0/nen-nje-cader.al" target="_blank" rel="noopener noreferrer">Shiko kodin</a></div>
+<div><h3>Privatësia jote</h3><ul style="margin:0;padding-left:1.1em">
+<li data-own>Raporti që shkruan mbetet në pajisjen tënde. Ne nuk e marrim dhe nuk e ruajmë.</li>
+<li data-own>Kur e dërgon, shkon nga email-i yt te institucionet që zgjodhe. Ato e shohin adresën tënde dhe kush tjetër e mori.</li>
+<li data-srv hidden>Raporti mbahet përkohësisht në server derisa ta konfirmosh, më së shumti 2 orë, pastaj fshihet. Dërgohet përmes një shërbimi email-i, që mund të ruajë kopje.</li>
+<li data-ai hidden>Kur përdor AI ose mikrofonin, teksti ose zëri yt përpunohet nga shërbimi i treguar te formulari.</li>
+<li>Nuk përdorim cookies, reklama ose mjete që të ndjekin.</li>
+<li>Kompania ku qëndron faqja (Render) mund të shohë të dhëna teknike, si adresa IP dhe ora e vizitës.</li>
+<li>Vizita mbetet në historikun e shfletuesit. Nëse dikush ta kontrollon telefonin, fshije historikun ose përdor dritare private.</li></ul></div>
+</div></div></section>
+
+<footer class="band"><div class="in"><p>ShqipLabs. Kjo është faqe informuese, jo shërbim zyrtar dhe jo këshillë ligjore. Numrat dhe linket u kontrolluan në burime online në dhjetor 2026. Mos dërgo këtu ose te vullnetarët foto a video private.</p></div></footer>
 <button id="hide">Fshihe faqen</button><div id="cover"><button id="back">Kthehu</button></div>
 
 <script>{
@@ -192,7 +207,7 @@ const post=async(u,d)=>{const r=await fetch(u,{method:'POST',headers:{'Content-T
 const err=e=>e instanceof TypeError||e instanceof SyntaxError?'Nuk ka lidhje me serverin. Provo përsëri.':e.message;
 let mins=120,srv=true,ADR={};const boot=i=>{if(!i)return;mins=i.min;srv=i.mail;ADR=i.to;
 if(!srv){$('lem').hidden=$('lok').hidden=true;$('go').textContent='Hap email-in tim me raportin gati';$('test').textContent='Nëse je në rrezik tani, telefono 129. Për fëmijë, ALO 116 111.';
-$('keep').textContent='Raporti hapet në aplikacionin tënd të email-it. E lexon dhe e dërgon vetë, prandaj faqja jonë nuk e merr dhe nuk e ruan. Institucionet të përgjigjen drejtpërdrejt. Mos bashkëngjit pamje private.'}$('test').hidden=srv&&i.live;$('aibox').hidden=!i.ai;$('trbox').hidden=!i.ai;if(i.ai){$('chk').textContent='Kontrollo raportin';$('chkp').textContent='AI mund të gabojë. Ndrysho çdo gjë që nuk është e saktë.'}$('mic').hidden=!i.stt||!navigator.mediaDevices||!self.MediaRecorder;$('micnote').textContent='Deri në 2 minuta. '+(i.sttLocal?'Zëri kthehet në tekst në serverin tonë dhe nuk ruhet.':'Zëri dërgohet te një shërbim i jashtëm AI për t’u kthyer në tekst. Mos thuaj emrin tënd.');$('where').textContent=i.local?'AI punon në serverin tonë dhe teksti nuk ruhet.':'Teksti përpunohet nga një shërbim i jashtëm AI. Mos shkruaj emrin tënd.';document.querySelectorAll('[data-ai]').forEach(x=>x.hidden=!i.ai)};
+$('keep').textContent='Raporti hapet në aplikacionin tënd të email-it. E lexon dhe e dërgon vetë, prandaj faqja jonë nuk e merr dhe nuk e ruan. Institucionet të përgjigjen drejtpërdrejt. Mos bashkëngjit pamje private.'}$('test').hidden=srv&&i.live;$('aibox').hidden=!i.ai;$('trbox').hidden=!i.ai;if(i.ai){$('chk').textContent='Kontrollo raportin';$('chkp').textContent='AI mund të gabojë. Ndrysho çdo gjë që nuk është e saktë.'}$('mic').hidden=!i.stt||!navigator.mediaDevices||!self.MediaRecorder;$('micnote').textContent='Deri në 2 minuta. '+(i.sttLocal?'Zëri kthehet në tekst në serverin tonë dhe nuk ruhet.':'Zëri dërgohet te një shërbim i jashtëm AI për t’u kthyer në tekst. Mos thuaj emrin tënd.');$('where').textContent=i.local?'AI punon në serverin tonë dhe teksti nuk ruhet.':'Teksti përpunohet nga një shërbim i jashtëm AI. Mos shkruaj emrin tënd.';document.querySelectorAll('[data-ai]').forEach(x=>x.hidden=!i.ai);document.querySelectorAll('[data-srv]').forEach(x=>x.hidden=!srv);document.querySelectorAll('[data-own]').forEach(x=>x.hidden=srv)};
 let mr=null,tick=0;
 const wav=async blob=>{const c=new AudioContext(),a=await c.decodeAudioData(await blob.arrayBuffer());c.close();
 const o=new OfflineAudioContext(1,Math.max(1,Math.min(Math.ceil(a.duration*16000),1920000)),16000),n=o.createBufferSource();n.buffer=a;n.connect(o.destination);n.start();const f=(await o.startRendering()).getChannelData(0);
