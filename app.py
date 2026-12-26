@@ -229,8 +229,13 @@ def page(title, body):
             "border-radius:10px;padding:14px 22px}</style><h1>" + title + "</h1>" + body).encode()
 
 
+INFO = {"ai": bool(AI_URL), "local": AI_LOCAL, "stt": bool(STT_URL), "sttLocal": STT_LOCAL, "live": LIVE, "mail": MAIL_ON, "to": {k: v[1] for k, v in TO.items()}, "min": CONFIRM_MIN}
+PAGE = PAGE.replace(b"/*INFO*/null", json.dumps(INFO).encode())      # gjendja e saktë që në fillim
+
+
 class H(BaseHTTPRequestHandler):
     server_version, sys_version = "cadra", ""
+    timeout = 20                   # lidhjet e ngrira mbyllen
 
     def log_message(self, *a):      # asnjë IP, asnjë link në log
         pass
@@ -241,6 +246,8 @@ class H(BaseHTTPRequestHandler):
         self.send_response(code)
         for k, v in {"Content-Type": kind, "Content-Length": str(len(data)), "Cache-Control": "no-store",
                      "Referrer-Policy": "no-referrer", "X-Content-Type-Options": "nosniff",
+                     "Strict-Transport-Security": "max-age=31536000",
+                     "Permissions-Policy": "microphone=(self), camera=(), geolocation=()",
                      "Content-Security-Policy": "default-src 'self';style-src 'unsafe-inline';script-src 'unsafe-inline';"
                      "frame-ancestors 'none';base-uri 'none';form-action 'self'"}.items():
             self.send_header(k, v)
@@ -258,7 +265,7 @@ class H(BaseHTTPRequestHandler):
         if u.path == "/":
             return self.out(200, PAGE)
         if u.path == "/api/info":
-            return self.out(200, {"ai": bool(AI_URL), "local": AI_LOCAL, "stt": bool(STT_URL), "sttLocal": STT_LOCAL, "live": LIVE, "mail": MAIL_ON, "to": {k: v[1] for k, v in TO.items()}, "min": CONFIRM_MIN})
+            return self.out(200, INFO)
         if u.path == "/konfirmo":      # GET nuk dërgon: filtrat e email-it i hapin linket vetë
             t = html.escape(parse_qs(u.query).get("t", [""])[0], quote=True)
             return self.out(200, page("Ta dërgojmë raportin?", "<p>Raporti dërgohet vetëm pasi të shtypësh butonin.</p>"
